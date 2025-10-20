@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot name="building" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Simple properties -->
+  <xacro:property name="mesh_path" value="package://bim_viz/meshes/building.stl"/>
+  <xacro:property name="scale" value="0.001"/>
+
+  <link name="building_base">
+    <visual>
+      <geometry>
+        <mesh filename="${mesh_path}" scale="${scale} ${scale} ${scale}"/>
+      </geometry>
+      <material name="bim_grey">
+        <color rgba="0.75 0.75 0.75 1.0"/>
+      </material>
+    </visual>
+  </link>
+</robot>
