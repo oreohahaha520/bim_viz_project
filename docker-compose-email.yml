@@ -1,0 +1,21 @@
+services:
+  emailserver:
+    image: osrf/ros:humble-desktop   
+    env_file:
+      - .env                    # ROS_DOMAIN_ID
+    networks:
+      - my_bridge_network
+    volumes:
+      - ./ros2_ws:/root/ros2_ws   # host-workspace
+    working_dir: /root/ros2_ws
+    command: >
+      bash -c "apt-get update &&
+               apt-get install -y python3-requests &&
+               source /opt/ros/humble/setup.bash &&
+               colcon build --packages-select autoemailserver &&
+               source install/setup.bash &&
+               ros2 launch autoemailserver auto_email_server.launch.py"
+
+networks:
+  my_bridge_network:
+    driver: bridge

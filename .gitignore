@@ -1,0 +1,28 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+**/latest_build/
+
+# 如果你把 ROS2 工作區放在 ros2_ws/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python / 編譯暫存
+__pycache__/
+*.pyc
+*.o
+*.obj
+
+# IDE / 系統
+.vscode/
+.DS_Store
+
+# 大型或產出檔（視需要保留）
+*.bag
+*.onnx
+*.engine
+*.mp4
+*.zip
+.env
